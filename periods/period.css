@@ -1,0 +1,205 @@
+/* BASE */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #e9f7ff;
+  color: #1f2a36;
+}
+
+.period-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+
+/* CONTENT SECTIONS */
+.content-section {
+  margin-bottom: 50px;
+}
+
+.content-section h2 {
+  font-size: 1.9rem;
+  margin-bottom: 15px;
+  border-bottom: 3px solid #2c3e50;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.content-section h3 {
+  margin-top: 25px;
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}
+
+.content-section p {
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* KEY TERMS */
+.key-terms-group {
+  margin-bottom: 25px;
+}
+
+.key-terms-group ul {
+  padding-left: 20px;
+}
+
+.key-terms-group li {
+  margin-bottom: 8px;
+}
+
+/* QUIZ */
+.quiz-section {
+  background-color: #dbabad;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.quiz-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 14px 24px;
+  background-color: #2c3e50;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quiz-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+/* MAIN WHITE CONTENT PANEL */
+.content-panel {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 40px 45px;
+  margin: 40px auto 60px;
+  max-width: 800px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+}
+.content-panel .content-section {
+  margin-bottom: 50px;
+}
+
+.content-panel .content-section:last-child {
+  margin-bottom: 0;
+}
+/* QUIZ WHITE PANEL */
+.quiz-panel {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 30px 35px;
+  margin: 0 auto 60px;
+  max-width: 500px;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+}
+.quiz-panel {
+  margin-top: 40px;
+}
+/* ===============================
+   AP EXAM WEIGHT NOTIFIER (BADGE)
+   =============================== */
+
+#exam-weight-notifier {
+  position: fixed;
+  top: 56px;          /* directly below top banner */
+  left: 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  background-color: #2c3e50; /* site dark blue */
+  color: white;
+
+  padding: 12px 16px;
+  border-radius: 10px;
+
+  font-family: 'Poppins', sans-serif;
+  z-index: 900;
+  pointer-events: none;
+}
+
+/* Stacked label column */
+.exam-label {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+
+  height: 1.6rem;     /* matches number height */
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* AP EXAM – slightly condensed */
+.exam-label span:first-child {
+  letter-spacing: -0.05em;
+}
+
+/* WEIGHT – slightly stretched */
+.exam-label span:last-child {
+  letter-spacing: 0.1em;
+}
+
+/* Colon between label and number */
+.exam-label::after {
+  content: ":";
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: white;
+}
+
+/* Number */
+.exam-weight-number {
+  font-size: 1.6rem;   /* noticeably larger */
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+
+  animation: weight-wiggle 3s ease-in-out infinite;
+}
+
+/* Wiggle animation (number only) */
+@keyframes weight-wiggle {
+  0%   { transform: rotate(0deg); }
+  4%   { transform: rotate(2deg); }
+  8%   { transform: rotate(-2deg); }
+  12%  { transform: rotate(1.5deg); }
+  16%  { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.exam-label span:first-child {
+  letter-spacing: -0.05em;
+}
+.exam-label span:last-child {
+  letter-spacing: 0.04em;
+}

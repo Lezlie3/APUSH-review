@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>APUSH Quiz – Period 5</title>
+
+  <!-- Global styles -->
+  <link rel="stylesheet" href="../banner.css">
+  <link rel="stylesheet" href="../styles.css">
+
+  <style>
+
+    .quiz-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .quiz-container h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .quiz-container p {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #444;
+    }
+
+    .question {
+      margin-bottom: 25px;
+    }
+
+    .answers label {
+      display: block;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .answers label:hover {
+      color: #2c3e50;
+    }
+
+    .submit-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 20px;
+      background-color: #2c3e50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .result {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .feedback {
+      display: block;
+      margin-top: 6px;
+      font-size: 1rem;
+    }
+
+    .correct { color: green; }
+    .incorrect { color: red; }
+
+  </style>
+
+</head>
+
+<body>
+
+<!-- ✅ TOP BANNER -->
+<div id="top-banner">
+  <div class="menu-wrapper">
+    <span class="banner-item" id="navigate-btn">Navigate</span>
+
+    <div class="dropdown scrollable" id="nav-menu">
+      <a href="../index.html">Home</a>
+      <a href="../periods/period1.html">Period 1</a>
+      <a href="../periods/period2.html">Period 2</a>
+      <a href="../periods/period3.html">Period 3</a>
+      <a href="../periods/period4.html">Period 4</a>
+      <a href="../periods/period5.html">Period 5</a>
+      <a href="../periods/period6.html">Period 6</a>
+      <a href="../periods/period7.html">Period 7</a>
+      <a href="../periods/period8.html">Period 8</a>
+      <a href="../periods/period9.html">Period 9</a>
+    </div>
+  </div>
+</div>
+<div class="banner-spacer"></div>
+
+<!-- ✅ QUIZ -->
+<div class="quiz-container">
+
+  <h1>Period 5 Quiz</h1>
+  <p>Test your understanding of expansion, the Civil War, and Reconstruction.</p>
+
+  <form id="quiz-form">
+
+    <div class="question">
+      <h3>1. Manifest Destiny was the belief that:</h3>
+      <div class="answers">
+        <label><input type="radio" name="q1" value="a"> The U.S. should avoid expansion</label>
+        <label><input type="radio" name="q1" value="b"> Expansion across the continent was justified</label>
+        <label><input type="radio" name="q1" value="c"> Europe should control the Americas</label>
+        <label><input type="radio" name="q1" value="d"> Trade should be restricted</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>2. A major cause of the Civil War was:</h3>
+      <div class="answers">
+        <label><input type="radio" name="q2" value="a"> Industrial growth</label>
+        <label><input type="radio" name="q2" value="b"> Disputes over slavery</label>
+        <label><input type="radio" name="q2" value="c"> Foreign invasion</label>
+        <label><input type="radio" name="q2" value="d"> Religious conflict</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>3. The Emancipation Proclamation:</h3>
+      <div class="answers">
+        <label><input type="radio" name="q3" value="a"> Freed all enslaved people immediately</label>
+        <label><input type="radio" name="q3" value="b"> Applied only to Confederate states</label>
+        <label><input type="radio" name="q3" value="c"> Ended the Civil War</label>
+        <label><input type="radio" name="q3" value="d"> Granted voting rights</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>4. Reconstruction Amendments aimed to:</h3>
+      <div class="answers">
+        <label><input type="radio" name="q4" value="a"> Expand slavery</label>
+        <label><input type="radio" name="q4" value="b"> Protect rights of African Americans</label>
+        <label><input type="radio" name="q4" value="c"> Reduce federal power</label>
+        <label><input type="radio" name="q4" value="d"> Limit immigration</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>5. The end of Reconstruction led to:</h3>
+      <div class="answers">
+        <label><input type="radio" name="q5" value="a"> Greater racial equality</label>
+        <label><input type="radio" name="q5" value="b"> Continued federal enforcement of rights</label>
+        <label><input type="radio" name="q5" value="c"> Rise of segregation laws</label>
+        <label><input type="radio" name="q5" value="d"> Abolition of government</label>
+      </div>
+    </div>
+
+  </form>
+
+  <button class="submit-btn" onclick="gradeQuiz()">Submit</button>
+  <div id="result" class="result"></div>
+
+</div>
+
+<!-- ✅ NAV DROPDOWN JS -->
+<script>
+const navBtn = document.getElementById("navigate-btn");
+const navMenu = document.getElementById("nav-menu");
+
+navBtn.onclick = (e) => {
+  e.stopPropagation();
+  navMenu.classList.toggle("show");
+};
+
+document.addEventListener("click", e => {
+  if (!e.target.closest(".menu-wrapper")) {
+    navMenu.classList.remove("show");
+  }
+});
+</script>
+
+<!-- ✅ QUIZ LOGIC -->
+<script>
+function gradeQuiz() {
+
+  const answers = {
+    q1: "b",
+    q2: "b",
+    q3: "b",
+    q4: "b",
+    q5: "c"
+  };
+
+  let score = 0;
+  let total = Object.keys(answers).length;
+
+  for (let q in answers) {
+    const selected = document.querySelector(`input[name="${q}"]:checked`);
+
+    if (selected) {
+      if (selected.value === answers[q]) {
+        score++;
+        selected.parentElement.classList.add("correct");
+      } else {
+        selected.parentElement.classList.add("incorrect");
+        const correct = document.querySelector(`input[name="${q}"][value="${answers[q]}"]`);
+        if (correct) correct.parentElement.classList.add("correct");
+      }
+    }
+  }
+
+  let percent = (score / total) * 100;
+  let message = "";
+
+  if (percent === 100) message = "Perfect! AP ready.";
+  else if (percent >= 80) message = "Great work!";
+  else if (percent >= 60) message = "Decent, review some topics.";
+  else message = "Needs review.";
+
+  document.getElementById("result").innerHTML =
+    `Score: ${score}/${total}<br><span class="feedback">${message}</span>`;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>APUSH Quiz Portal</title>
+
+<link rel="stylesheet" href="../banner.css">
+<link rel="stylesheet" href="../styles.css">
+
+<style>
+
+/* 🌌 BACKGROUND */
+body {
+  margin: 0;
+  background: radial-gradient(circle at center, #0d1b2a, #000814);
+  overflow-x: hidden;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 🌀 PORTAL */
+.portal-bg {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background:
+    conic-gradient(
+      #00c3ff,
+      #0066ff,
+      #4b00ff,
+      #00c3ff
+    );
+  filter: blur(40px);
+  opacity: 0.4;
+  animation: spin 10s linear infinite;
+  z-index: 0;
+}
+
+@keyframes spin {
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ✨ STARS */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  opacity: 0.8;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* 🚀 CONTENT */
+.portal-container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-top: 40px;
+}
+
+.portal-container h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.portal-container p {
+  opacity: 0.8;
+}
+
+/* 🪐 PLANETS GRID */
+.space-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 🌍 PLANET STYLE */
+.planet {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 600;
+  color: white;
+  margin: auto;
+
+  background: radial-gradient(circle at 30% 30%, #5bc0eb, #1d3557);
+
+  box-shadow: 0 0 15px rgba(0, 150, 255, 0.7);
+
+  transition: transform 0.3s, box-shadow 0.3s;
+
+  animation: float 4s ease-in-out infinite;
+}
+
+.planet:nth-child(2) { animation-delay: 1s; }
+.planet:nth-child(3) { animation-delay: 2s; }
+.planet:nth-child(4) { animation-delay: 1.5s; }
+.planet:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+/* HOVER EFFECT */
+.planet:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 25px rgba(0, 200, 255, 1);
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .space-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- 🌌 PORTAL -->
+<div class="portal-bg"></div>
+
+<!-- ✅ TOP BANNER -->
+<div id="top-banner">
+  <div class="menu-wrapper">
+    <span class="banner-item" id="navigate-btn">Navigate</span>
+
+    <div class="dropdown scrollable" id="nav-menu">
+      <a href="../index.html">Home</a>
+      <a href="../periods/period1.html">Period 1</a>
+      <a href="../periods/period2.html">Period 2</a>
+      <a href="../periods/period3.html">Period 3</a>
+      <a href="../periods/period4.html">Period 4</a>
+      <a href="../periods/period5.html">Period 5</a>
+      <a href="../periods/period6.html">Period 6</a>
+      <a href="../periods/period7.html">Period 7</a>
+      <a href="../periods/period8.html">Period 8</a>
+      <a href="../periods/period9.html">Period 9</a>
+    </div>
+  </div>
+</div>
+
+<div class="banner-spacer"></div>
+
+<!-- 🚀 MAIN CONTENT -->
+<div class="portal-container">
+
+  <h1>APUSH Quiz <Portal></Portal></h1>
+  <p>Select an orb to begin testing your knowledge.</p>
+
+  <div class="space-grid">
+
+    <a class="planet" href="period1.html">P1</a>
+    <a class="planet" href="period2.html">P2</a>
+    <a class="planet" href="period3.html">P3</a>
+    <a class="planet" href="period4.html">P4</a>
+    <a class="planet" href="period5.html">P5</a>
+    <a class="planet" href="period6.html">P6</a>
+    <a class="planet" href="period7.html">P7</a>
+    <a class="planet" href="period8.html">P8</a>
+    <a class="planet" href="period9.html">P9</a>
+
+  </div>
+
+</div>
+
+<!-- ⭐ STAR GENERATOR -->
+<script>
+for (let i = 0; i < 80; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.animationDuration = (Math.random() * 2 + 1) + "s";
+  document.body.appendChild(star);
+}
+</script>
+
+<!-- ✅ NAV SCRIPT -->
+<script>
+const navBtn = document.getElementById("navigate-btn");
+const navMenu = document.getElementById("nav-menu");
+
+navBtn.onclick = (e) => {
+  e.stopPropagation();
+  navMenu.classList.toggle("show");
+};
+
+document.addEventListener("click", e => {
+  if (!e.target.closest(".menu-wrapper")) {
+    navMenu.classList.remove("show");
+  }
+});
+</script>
+
+</body>
+</html>
